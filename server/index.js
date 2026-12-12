@@ -1,5 +1,6 @@
 import express from "express";
 import db from "./database/connection.js";
+import path from "node:path";
 
 const app = express();
 
@@ -281,5 +282,13 @@ app.post("/api/submissions", (req, res) => {
   }
 });
 
+
+// Serve the React production build
+app.use(express.static(path.resolve("dist")));
+
+// Send React's index.html for frontend routes
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.resolve("dist/index.html"));
+});
 
 export default app;

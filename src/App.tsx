@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
 interface Model {
   id: string;
   name: string;
@@ -88,7 +90,7 @@ function App() {
         if (sort) params.set("sort", sort);
 
         const response = await fetch(
-          `/api/models?${params.toString()}`
+          `${API_BASE_URL}/api/models?${params.toString()}`
         );
 
         if (!response.ok) {
@@ -157,7 +159,7 @@ function App() {
       setEstimates([]);
       setHasCalculated(false);
 
-      const response = await fetch("/api/estimate", {
+      const response = await fetch(`${API_BASE_URL}/api/estimate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -195,7 +197,7 @@ function App() {
   setSubmissionMessage("");
 
   try {
-    const response = await fetch("/api/submissions", {
+    const response = await fetch(`${API_BASE_URL}/api/submissions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -2,7 +2,7 @@
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 
-const dbPath = path.join(import.meta.dirname, "models.db");
+const dbPath = process.env.DB_PATH || path.join(import.meta.dirname, "models.db");
 
 const db = new DatabaseSync(dbPath);
 

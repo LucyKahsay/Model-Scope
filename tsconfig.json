@@ -17,6 +17,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/App.tsx", "src/main.tsx", "src/App.css", "vite.config.ts"]
+  "include": ["src", "vite.config.ts"]
 }
 
